@@ -1,0 +1,536 @@
+Ciclo | T | Fase | Instrucción | Señales | Bus | Emisor | Lectores | Micro-operación
+------------------------------------------------------------------------------------
+[Ciclo 0001 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0000 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0002 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x2001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0003 | T2 | FETCH | LDI] MDR_OUT, IR_IN | bus=0x2001 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0004 | T3 | DECODE/EXECUTE | LDI] IR_OP_OUT, AC_IN, SET_FLAGS | bus=0x0001 (IR) | lee=AC | AC ← Bus ← IR[7..0] (inmediato)
+[Ciclo 0005 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0001 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0006 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3017 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0007 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3017 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0008 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0017 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0009 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0001 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0010 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0001 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0011 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0002 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0012 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x2000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0013 | T2 | FETCH | LDI] MDR_OUT, IR_IN | bus=0x2000 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0014 | T3 | DECODE/EXECUTE | LDI] IR_OP_OUT, AC_IN, SET_FLAGS | bus=0x0000 (IR) | lee=AC | AC ← Bus ← IR[7..0] (inmediato)
+[Ciclo 0015 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0003 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0016 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0017 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0018 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0019 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0000 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0020 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0000 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0021 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0004 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0022 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x2001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0023 | T2 | FETCH | LDI] MDR_OUT, IR_IN | bus=0x2001 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0024 | T3 | DECODE/EXECUTE | LDI] IR_OP_OUT, AC_IN, SET_FLAGS | bus=0x0001 (IR) | lee=AC | AC ← Bus ← IR[7..0] (inmediato)
+[Ciclo 0025 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0005 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0026 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0027 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0028 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0029 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0001 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0030 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0001 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0031 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0006 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0032 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0xA000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0033 | T2 | FETCH | IN] MDR_OUT, IR_IN | bus=0xA000 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0034 | T3 | DECODE/EXECUTE | IN] AC_IN, SET_FLAGS, INPR_OUT | bus=0x0006 (INPR) | lee=AC | AC ← Bus ← INPR
+[Ciclo 0035 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0007 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0036 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0037 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0038 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0039 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0006 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0040 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0006 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0041 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0008 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0042 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0043 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0044 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0045 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0006 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0046 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0006 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0047 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0009 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0048 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x8016 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0049 | T2 | FETCH | JZ] MDR_OUT, IR_IN | bus=0x8016 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0050 | T3 | DECODE/EXECUTE | JZ] NINGUNA | bus=— (—) | lee=— | Z=0: no salta
+[Ciclo 0051 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000A (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0052 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0053 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0054 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0055 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0056 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0000 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0057 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000B (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0058 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0xB000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0059 | T2 | FETCH | OUT] MDR_OUT, IR_IN | bus=0xB000 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0060 | T3 | DECODE/EXECUTE | OUT] AC_OUT, OUTR_IN | bus=0x0000 (AC) | lee=OUTR | OUTR ← Bus ← AC
+[Ciclo 0061 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000C (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0062 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x4019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0063 | T2 | FETCH | ADD] MDR_OUT, IR_IN | bus=0x4019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0064 | T3 | DECODE/EXECUTE | ADD] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0065 | T4 | DECODE/EXECUTE | ADD] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0066 | T5 | DECODE/EXECUTE | ADD] MDR_OUT, B_IN | bus=0x0001 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0067 | T6 | DECODE/EXECUTE | ADD] AC_IN, ALU_ADD, ALU_OUT, SET_FLAGS | bus=0x0001 (ALU) | lee=AC | AC ← Bus ← ALU(ADD: AC, B)
+[Ciclo 0068 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000D (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0069 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0070 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0071 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0072 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0001 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0073 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0001 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0074 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000E (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0075 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0076 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0077 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0078 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0079 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0001 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0080 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000F (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0081 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0082 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0083 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0084 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0001 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0085 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0001 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0086 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0010 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0087 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0088 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0089 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0090 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0091 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0001 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0092 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0011 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0093 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0094 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0095 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0096 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0001 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0097 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0001 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0098 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0012 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0099 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0100 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0101 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0102 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0006 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0103 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0006 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0104 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0013 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0105 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x5017 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0106 | T2 | FETCH | SUB] MDR_OUT, IR_IN | bus=0x5017 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0107 | T3 | DECODE/EXECUTE | SUB] MAR_IN, IR_OP_OUT | bus=0x0017 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0108 | T4 | DECODE/EXECUTE | SUB] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0109 | T5 | DECODE/EXECUTE | SUB] MDR_OUT, B_IN | bus=0x0001 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0110 | T6 | DECODE/EXECUTE | SUB] AC_IN, ALU_SUB, ALU_OUT, SET_FLAGS | bus=0x0005 (ALU) | lee=AC | AC ← Bus ← ALU(SUB: AC, B)
+[Ciclo 0111 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0014 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0112 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0113 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0114 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0115 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0005 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0116 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0005 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0117 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0015 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0118 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x7008 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0119 | T2 | FETCH | JMP] MDR_OUT, IR_IN | bus=0x7008 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0120 | T3 | DECODE/EXECUTE | JMP] PC_IN, IR_OP_OUT | bus=0x0008 (IR) | lee=PC | PC ← Bus ← IR[7..0]
+[Ciclo 0121 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0008 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0122 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0123 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0124 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0125 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0005 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0126 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0005 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0127 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0009 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0128 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x8016 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0129 | T2 | FETCH | JZ] MDR_OUT, IR_IN | bus=0x8016 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0130 | T3 | DECODE/EXECUTE | JZ] NINGUNA | bus=— (—) | lee=— | Z=0: no salta
+[Ciclo 0131 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000A (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0132 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0133 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0134 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0135 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0136 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0001 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0137 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000B (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0138 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0xB000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0139 | T2 | FETCH | OUT] MDR_OUT, IR_IN | bus=0xB000 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0140 | T3 | DECODE/EXECUTE | OUT] AC_OUT, OUTR_IN | bus=0x0001 (AC) | lee=OUTR | OUTR ← Bus ← AC
+[Ciclo 0141 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000C (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0142 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x4019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0143 | T2 | FETCH | ADD] MDR_OUT, IR_IN | bus=0x4019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0144 | T3 | DECODE/EXECUTE | ADD] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0145 | T4 | DECODE/EXECUTE | ADD] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0146 | T5 | DECODE/EXECUTE | ADD] MDR_OUT, B_IN | bus=0x0001 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0147 | T6 | DECODE/EXECUTE | ADD] AC_IN, ALU_ADD, ALU_OUT, SET_FLAGS | bus=0x0002 (ALU) | lee=AC | AC ← Bus ← ALU(ADD: AC, B)
+[Ciclo 0148 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000D (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0149 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0150 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0151 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0152 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0002 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0153 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0002 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0154 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000E (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0155 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0156 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0157 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0158 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0159 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0001 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0160 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000F (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0161 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0162 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0163 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0164 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0001 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0165 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0001 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0166 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0010 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0167 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0168 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0169 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0170 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0002 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0171 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0002 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0172 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0011 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0173 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0174 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0175 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0176 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0002 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0177 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0002 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0178 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0012 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0179 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0180 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0181 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0182 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0005 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0183 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0005 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0184 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0013 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0185 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x5017 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0186 | T2 | FETCH | SUB] MDR_OUT, IR_IN | bus=0x5017 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0187 | T3 | DECODE/EXECUTE | SUB] MAR_IN, IR_OP_OUT | bus=0x0017 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0188 | T4 | DECODE/EXECUTE | SUB] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0189 | T5 | DECODE/EXECUTE | SUB] MDR_OUT, B_IN | bus=0x0001 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0190 | T6 | DECODE/EXECUTE | SUB] AC_IN, ALU_SUB, ALU_OUT, SET_FLAGS | bus=0x0004 (ALU) | lee=AC | AC ← Bus ← ALU(SUB: AC, B)
+[Ciclo 0191 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0014 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0192 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0193 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0194 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0195 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0004 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0196 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0004 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0197 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0015 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0198 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x7008 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0199 | T2 | FETCH | JMP] MDR_OUT, IR_IN | bus=0x7008 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0200 | T3 | DECODE/EXECUTE | JMP] PC_IN, IR_OP_OUT | bus=0x0008 (IR) | lee=PC | PC ← Bus ← IR[7..0]
+[Ciclo 0201 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0008 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0202 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0203 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0204 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0205 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0004 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0206 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0004 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0207 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0009 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0208 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x8016 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0209 | T2 | FETCH | JZ] MDR_OUT, IR_IN | bus=0x8016 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0210 | T3 | DECODE/EXECUTE | JZ] NINGUNA | bus=— (—) | lee=— | Z=0: no salta
+[Ciclo 0211 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000A (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0212 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0213 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0214 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0215 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0216 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0001 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0217 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000B (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0218 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0xB000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0219 | T2 | FETCH | OUT] MDR_OUT, IR_IN | bus=0xB000 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0220 | T3 | DECODE/EXECUTE | OUT] AC_OUT, OUTR_IN | bus=0x0001 (AC) | lee=OUTR | OUTR ← Bus ← AC
+[Ciclo 0221 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000C (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0222 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x4019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0223 | T2 | FETCH | ADD] MDR_OUT, IR_IN | bus=0x4019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0224 | T3 | DECODE/EXECUTE | ADD] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0225 | T4 | DECODE/EXECUTE | ADD] RAM_OUT, MDR_IN | bus=0x0002 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0226 | T5 | DECODE/EXECUTE | ADD] MDR_OUT, B_IN | bus=0x0002 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0227 | T6 | DECODE/EXECUTE | ADD] AC_IN, ALU_ADD, ALU_OUT, SET_FLAGS | bus=0x0003 (ALU) | lee=AC | AC ← Bus ← ALU(ADD: AC, B)
+[Ciclo 0228 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000D (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0229 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0230 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0231 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0232 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0003 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0233 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0003 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0234 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000E (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0235 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0236 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0237 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0238 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0002 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0239 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0002 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0240 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000F (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0241 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0242 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0243 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0244 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0002 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0245 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0002 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0246 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0010 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0247 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0248 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0249 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0250 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0003 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0251 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0003 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0252 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0011 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0253 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0254 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0255 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0256 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0003 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0257 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0003 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0258 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0012 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0259 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0260 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0261 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0262 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0004 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0263 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0004 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0264 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0013 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0265 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x5017 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0266 | T2 | FETCH | SUB] MDR_OUT, IR_IN | bus=0x5017 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0267 | T3 | DECODE/EXECUTE | SUB] MAR_IN, IR_OP_OUT | bus=0x0017 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0268 | T4 | DECODE/EXECUTE | SUB] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0269 | T5 | DECODE/EXECUTE | SUB] MDR_OUT, B_IN | bus=0x0001 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0270 | T6 | DECODE/EXECUTE | SUB] AC_IN, ALU_SUB, ALU_OUT, SET_FLAGS | bus=0x0003 (ALU) | lee=AC | AC ← Bus ← ALU(SUB: AC, B)
+[Ciclo 0271 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0014 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0272 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0273 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0274 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0275 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0003 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0276 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0003 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0277 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0015 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0278 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x7008 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0279 | T2 | FETCH | JMP] MDR_OUT, IR_IN | bus=0x7008 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0280 | T3 | DECODE/EXECUTE | JMP] PC_IN, IR_OP_OUT | bus=0x0008 (IR) | lee=PC | PC ← Bus ← IR[7..0]
+[Ciclo 0281 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0008 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0282 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0283 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0284 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0285 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0003 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0286 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0003 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0287 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0009 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0288 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x8016 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0289 | T2 | FETCH | JZ] MDR_OUT, IR_IN | bus=0x8016 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0290 | T3 | DECODE/EXECUTE | JZ] NINGUNA | bus=— (—) | lee=— | Z=0: no salta
+[Ciclo 0291 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000A (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0292 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0293 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0294 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0295 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0002 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0296 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0002 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0297 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000B (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0298 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0xB000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0299 | T2 | FETCH | OUT] MDR_OUT, IR_IN | bus=0xB000 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0300 | T3 | DECODE/EXECUTE | OUT] AC_OUT, OUTR_IN | bus=0x0002 (AC) | lee=OUTR | OUTR ← Bus ← AC
+[Ciclo 0301 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000C (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0302 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x4019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0303 | T2 | FETCH | ADD] MDR_OUT, IR_IN | bus=0x4019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0304 | T3 | DECODE/EXECUTE | ADD] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0305 | T4 | DECODE/EXECUTE | ADD] RAM_OUT, MDR_IN | bus=0x0003 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0306 | T5 | DECODE/EXECUTE | ADD] MDR_OUT, B_IN | bus=0x0003 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0307 | T6 | DECODE/EXECUTE | ADD] AC_IN, ALU_ADD, ALU_OUT, SET_FLAGS | bus=0x0005 (ALU) | lee=AC | AC ← Bus ← ALU(ADD: AC, B)
+[Ciclo 0308 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000D (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0309 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0310 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0311 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0312 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0005 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0313 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0005 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0314 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000E (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0315 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0316 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0317 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0318 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0003 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0319 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0003 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0320 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000F (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0321 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0322 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0323 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0324 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0003 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0325 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0003 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0326 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0010 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0327 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0328 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0329 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0330 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0005 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0331 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0005 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0332 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0011 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0333 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0334 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0335 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0336 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0005 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0337 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0005 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0338 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0012 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0339 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0340 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0341 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0342 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0003 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0343 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0003 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0344 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0013 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0345 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x5017 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0346 | T2 | FETCH | SUB] MDR_OUT, IR_IN | bus=0x5017 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0347 | T3 | DECODE/EXECUTE | SUB] MAR_IN, IR_OP_OUT | bus=0x0017 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0348 | T4 | DECODE/EXECUTE | SUB] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0349 | T5 | DECODE/EXECUTE | SUB] MDR_OUT, B_IN | bus=0x0001 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0350 | T6 | DECODE/EXECUTE | SUB] AC_IN, ALU_SUB, ALU_OUT, SET_FLAGS | bus=0x0002 (ALU) | lee=AC | AC ← Bus ← ALU(SUB: AC, B)
+[Ciclo 0351 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0014 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0352 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0353 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0354 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0355 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0002 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0356 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0002 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0357 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0015 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0358 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x7008 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0359 | T2 | FETCH | JMP] MDR_OUT, IR_IN | bus=0x7008 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0360 | T3 | DECODE/EXECUTE | JMP] PC_IN, IR_OP_OUT | bus=0x0008 (IR) | lee=PC | PC ← Bus ← IR[7..0]
+[Ciclo 0361 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0008 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0362 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0363 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0364 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0365 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0002 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0366 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0002 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0367 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0009 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0368 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x8016 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0369 | T2 | FETCH | JZ] MDR_OUT, IR_IN | bus=0x8016 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0370 | T3 | DECODE/EXECUTE | JZ] NINGUNA | bus=— (—) | lee=— | Z=0: no salta
+[Ciclo 0371 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000A (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0372 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0373 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0374 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0375 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0003 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0376 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0003 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0377 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000B (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0378 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0xB000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0379 | T2 | FETCH | OUT] MDR_OUT, IR_IN | bus=0xB000 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0380 | T3 | DECODE/EXECUTE | OUT] AC_OUT, OUTR_IN | bus=0x0003 (AC) | lee=OUTR | OUTR ← Bus ← AC
+[Ciclo 0381 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000C (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0382 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x4019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0383 | T2 | FETCH | ADD] MDR_OUT, IR_IN | bus=0x4019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0384 | T3 | DECODE/EXECUTE | ADD] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0385 | T4 | DECODE/EXECUTE | ADD] RAM_OUT, MDR_IN | bus=0x0005 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0386 | T5 | DECODE/EXECUTE | ADD] MDR_OUT, B_IN | bus=0x0005 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0387 | T6 | DECODE/EXECUTE | ADD] AC_IN, ALU_ADD, ALU_OUT, SET_FLAGS | bus=0x0008 (ALU) | lee=AC | AC ← Bus ← ALU(ADD: AC, B)
+[Ciclo 0388 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000D (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0389 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0390 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0391 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0392 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0008 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0393 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0008 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0394 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000E (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0395 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0396 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0397 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0398 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0005 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0399 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0005 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0400 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000F (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0401 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0402 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0403 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0404 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0005 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0405 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0005 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0406 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0010 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0407 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0408 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0409 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0410 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0008 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0411 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0008 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0412 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0011 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0413 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0414 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0415 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0416 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0008 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0417 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0008 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0418 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0012 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0419 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0420 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0421 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0422 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0002 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0423 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0002 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0424 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0013 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0425 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x5017 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0426 | T2 | FETCH | SUB] MDR_OUT, IR_IN | bus=0x5017 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0427 | T3 | DECODE/EXECUTE | SUB] MAR_IN, IR_OP_OUT | bus=0x0017 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0428 | T4 | DECODE/EXECUTE | SUB] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0429 | T5 | DECODE/EXECUTE | SUB] MDR_OUT, B_IN | bus=0x0001 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0430 | T6 | DECODE/EXECUTE | SUB] AC_IN, ALU_SUB, ALU_OUT, SET_FLAGS | bus=0x0001 (ALU) | lee=AC | AC ← Bus ← ALU(SUB: AC, B)
+[Ciclo 0431 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0014 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0432 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0433 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0434 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0435 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0001 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0436 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0001 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0437 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0015 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0438 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x7008 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0439 | T2 | FETCH | JMP] MDR_OUT, IR_IN | bus=0x7008 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0440 | T3 | DECODE/EXECUTE | JMP] PC_IN, IR_OP_OUT | bus=0x0008 (IR) | lee=PC | PC ← Bus ← IR[7..0]
+[Ciclo 0441 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0008 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0442 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0443 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0444 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0445 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0446 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0001 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0447 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0009 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0448 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x8016 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0449 | T2 | FETCH | JZ] MDR_OUT, IR_IN | bus=0x8016 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0450 | T3 | DECODE/EXECUTE | JZ] NINGUNA | bus=— (—) | lee=— | Z=0: no salta
+[Ciclo 0451 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000A (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0452 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0453 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0454 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0455 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0005 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0456 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0005 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0457 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000B (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0458 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0xB000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0459 | T2 | FETCH | OUT] MDR_OUT, IR_IN | bus=0xB000 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0460 | T3 | DECODE/EXECUTE | OUT] AC_OUT, OUTR_IN | bus=0x0005 (AC) | lee=OUTR | OUTR ← Bus ← AC
+[Ciclo 0461 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000C (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0462 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x4019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0463 | T2 | FETCH | ADD] MDR_OUT, IR_IN | bus=0x4019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0464 | T3 | DECODE/EXECUTE | ADD] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0465 | T4 | DECODE/EXECUTE | ADD] RAM_OUT, MDR_IN | bus=0x0008 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0466 | T5 | DECODE/EXECUTE | ADD] MDR_OUT, B_IN | bus=0x0008 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0467 | T6 | DECODE/EXECUTE | ADD] AC_IN, ALU_ADD, ALU_OUT, SET_FLAGS | bus=0x000D (ALU) | lee=AC | AC ← Bus ← ALU(ADD: AC, B)
+[Ciclo 0468 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000D (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0469 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0470 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0471 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0472 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x000D (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0473 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x000D (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0474 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000E (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0475 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x1019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0476 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x1019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0477 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0478 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0008 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0479 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0008 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0480 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x000F (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0481 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3018 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0482 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3018 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0483 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0018 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0484 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0008 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0485 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0008 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0486 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0010 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0487 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101B (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0488 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101B (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0489 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001B (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0490 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x000D (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0491 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x000D (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0492 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0011 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0493 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x3019 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0494 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x3019 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0495 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x0019 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0496 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x000D (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0497 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x000D (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0498 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0012 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0499 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0500 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0501 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0502 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0503 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0001 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0504 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0013 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0505 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x5017 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0506 | T2 | FETCH | SUB] MDR_OUT, IR_IN | bus=0x5017 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0507 | T3 | DECODE/EXECUTE | SUB] MAR_IN, IR_OP_OUT | bus=0x0017 (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0508 | T4 | DECODE/EXECUTE | SUB] RAM_OUT, MDR_IN | bus=0x0001 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0509 | T5 | DECODE/EXECUTE | SUB] MDR_OUT, B_IN | bus=0x0001 (MDR) | lee=B | B ← Bus ← MDR
+[Ciclo 0510 | T6 | DECODE/EXECUTE | SUB] AC_IN, ALU_SUB, ALU_OUT, SET_FLAGS | bus=0x0000 (ALU) | lee=AC | AC ← Bus ← ALU(SUB: AC, B)
+[Ciclo 0511 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0014 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0512 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x301A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0513 | T2 | FETCH | STA] MDR_OUT, IR_IN | bus=0x301A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0514 | T3 | DECODE/EXECUTE | STA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0515 | T4 | DECODE/EXECUTE | STA] MDR_IN, AC_OUT | bus=0x0000 (AC) | lee=MDR | MDR ← Bus ← AC
+[Ciclo 0516 | T5 | DECODE/EXECUTE | STA] RAM_WRITE, MDR_OUT | bus=0x0000 (MDR) | lee=RAM | RAM[MAR] ← Bus ← MDR
+[Ciclo 0517 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0015 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0518 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x7008 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0519 | T2 | FETCH | JMP] MDR_OUT, IR_IN | bus=0x7008 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0520 | T3 | DECODE/EXECUTE | JMP] PC_IN, IR_OP_OUT | bus=0x0008 (IR) | lee=PC | PC ← Bus ← IR[7..0]
+[Ciclo 0521 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0008 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0522 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x101A (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0523 | T2 | FETCH | LDA] MDR_OUT, IR_IN | bus=0x101A (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0524 | T3 | DECODE/EXECUTE | LDA] MAR_IN, IR_OP_OUT | bus=0x001A (IR) | lee=MAR | MAR ← Bus ← IR[7..0]
+[Ciclo 0525 | T4 | DECODE/EXECUTE | LDA] RAM_OUT, MDR_IN | bus=0x0000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]
+[Ciclo 0526 | T5 | DECODE/EXECUTE | LDA] MDR_OUT, AC_IN, SET_FLAGS | bus=0x0000 (MDR) | lee=AC | AC ← Bus ← MDR
+[Ciclo 0527 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0009 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0528 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0x8016 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0529 | T2 | FETCH | JZ] MDR_OUT, IR_IN | bus=0x8016 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0530 | T3 | DECODE/EXECUTE | JZ] PC_IN, IR_OP_OUT | bus=0x0016 (IR) | lee=PC | Z=1: PC ← Bus ← IR[7..0]
+[Ciclo 0531 | T0 | FETCH | FETCH] PC_OUT, MAR_IN | bus=0x0016 (PC) | lee=MAR | MAR ← Bus ← PC
+[Ciclo 0532 | T1 | FETCH | FETCH] PC_INC, RAM_OUT, MDR_IN | bus=0xF000 (RAM) | lee=MDR | MDR ← Bus ← RAM[MAR]; PC ← PC + 1
+[Ciclo 0533 | T2 | FETCH | HLT] MDR_OUT, IR_IN | bus=0xF000 (MDR) | lee=IR | IR ← Bus ← MDR
+[Ciclo 0534 | T3 | HALT | HLT] HALT | bus=— (—) | lee=— | Detener el reloj del sistema

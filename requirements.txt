@@ -1,0 +1,2 @@
+# Sin dependencias externas.
+# Requiere Python 3.10+ con Tkinter (biblioteca estándar).
