@@ -348,6 +348,8 @@ docs/                           Informe, diagramas, guía de defensa y trazas
 |---|---|
 | [`docs/INFORME_TECNICO.pdf`](docs/INFORME_TECNICO.pdf) | Informe técnico de 6 páginas: diagrama de bloques, tabla de micro-operaciones, trazas reales y análisis de CPI |
 | [`docs/INFORME_TECNICO.html`](docs/INFORME_TECNICO.html) | Fuente editable del informe |
+| [`docs/MANUAL_TECNICO.pdf`](docs/MANUAL_TECNICO.pdf) | Manual técnico y de usuario en Typst (89 páginas): arquitectura, cada módulo con su código completo, GUI, programas, pruebas, guía de uso, extensión y TODO |
+| [`docs/MANUAL_TECNICO.typ`](docs/MANUAL_TECNICO.typ) | Fuente Typst editable del manual (se recompila con `typst compile --root . docs/MANUAL_TECNICO.typ docs/MANUAL_TECNICO.pdf`) |
 | [`docs/GUIA_DEFENSA.md`](docs/GUIA_DEFENSA.md) | Preguntas esperadas y guion de demostración en vivo |
 | [`docs/CUMPLIMIENTO_PDF.md`](docs/CUMPLIMIENTO_PDF.md) | Matriz de cumplimiento requisito por requisito del enunciado |
 | [`docs/trazas/`](docs/trazas/) | Trazas completas de los tres programas en TXT y CSV |
